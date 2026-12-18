@@ -100,7 +100,19 @@ def vectorize_image(image_path: str, out_svg: str, preset: str = "flat", filter_
         cfg["filter_speckle"] = int(filter_speckle)
 
     try:
-        vtracer.convert_image_to_svg_py(in_file, str(out), **cfg)
+        if hasattr(vtracer, "convert_image_to_svg_py"):
+            # vtracer < 1.0
+            vtracer.convert_image_to_svg_py(in_file, str(out), **cfg)
+        else:
+            # vtracer >= 1.0: Config object + convert_file; colormode="color"
+            # is the default (bw=False), so it has no Config attribute.
+            config = vtracer.Config()
+            for key, value in cfg.items():
+                if key == "colormode":
+                    continue  # color is the vtracer>=1.0 default
+                elif hasattr(config, key):
+                    setattr(config, key, value)
+            vtracer.convert_file(in_file, str(out), config)
     finally:
         if tmp_png and tmp_png.exists():
             tmp_png.unlink()
