@@ -13,6 +13,8 @@
   <img src="https://img.shields.io/badge/Skill-Claude_%2F_Antigravity-8B5CF6" alt="AI Skill"/>
 </p>
 
+<p align="center">简体中文 | <a href="README.en.md">English</a></p>
+
 ---
 
 ## 实测效果展示（PowerPoint 16.0 实机渲染）
