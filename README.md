@@ -18,7 +18,7 @@
 ## 实测效果展示（PowerPoint 16.0 实机渲染）
 
 ### 1. 中文技术架构图（`--preset flat`）
-> **407 个流畅样条矢量形状 + 106 个原生可编辑中英文文本框**——卡片边框、图标、箭头、色带与每一行文字均可直接在 PowerPoint 中选中修改。
+> **213 个流畅样条矢量形状 + 89 个原生可编辑中英文文本框（SSIM = 0.7645）**——卡片边框、图标、箭头、色带与每一行文字均可直接在 PowerPoint 中选中修改。
 
 ![Architecture Diagram Comparison](assets/arch_comparison.png)
 
