@@ -133,7 +133,15 @@ python skills/img2editable/scripts/run.py --input-image diagram.png -o out --app
 python skills/img2editable/scripts/run.py --input-image diagram.png -o out --application ai
 ```
 
-### 3. Fix OCR text, or bring your own cleaned image
+### 3. Batch conversion
+
+```bash
+python skills/img2editable/scripts/batch.py --input-dir diagrams/ -o out/ --preset flat
+```
+
+Per-image output subdirectories; one failure never stops the batch, and results are summarized in `out/batch-summary.json`. Exit codes: 0 = all succeeded, 1 = partial success, 2 = all failed. Use `--recursive` to scan subdirectories, and pass extra run.py arguments after `--`.
+
+### 4. Fix OCR text, or bring your own cleaned image
 
 If a few small characters are misread, edit the corresponding entries in `out/text-manifest.json` and re-run:
 
