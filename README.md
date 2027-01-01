@@ -122,7 +122,15 @@ python skills/img2editable/scripts/run.py --input-image diagram.png -o out --app
 python skills/img2editable/scripts/run.py --input-image diagram.png -o out --application ai
 ```
 
-### 3. 微调文字或接入图像编辑模型去字图
+### 3. 批量转换整个目录
+
+```bash
+python skills/img2editable/scripts/batch.py --input-dir diagrams/ -o out/ --preset flat
+```
+
+每张图一个输出子目录，单张失败不中断整批，结果汇总在 `out/batch-summary.json`；退出码 0=全部成功、1=部分成功、2=全部失败。`--recursive` 扫描子目录，`--` 后参数透传 run.py。
+
+### 4. 微调文字或接入图像编辑模型去字图
 如果个别小字 OCR 有偏差，只需修改 `out/text-manifest.json` 中对应条目并重跑：
 ```powershell
 python skills/img2editable/scripts/run.py \
