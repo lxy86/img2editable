@@ -16,6 +16,7 @@ description: Local, free, offline image-to-editable-PPTX / Master SVG / Adobe Il
 2. **Run one-shot conversion**:
    ```powershell
    python scripts/run.py --input-image diagram.png -o out --preset flat --compare
+python scripts/batch.py --input-dir diagrams/ -o out/ --preset flat
    ```
    Outputs:
    - `out/text-manifest.json` (`schema_version: "1.0"` — edit any label and re-run with `--text-manifest`)
